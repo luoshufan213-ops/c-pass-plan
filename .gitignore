@@ -1,0 +1,40 @@
+# 依赖
+node_modules
+.pnp
+.pnp.js
+
+# 构建产物
+dist
+dist-ssr
+*.local
+
+# 环境变量（保留 .env.example，忽略真实 .env）
+.env
+.env.*
+!.env.example
+
+# 日志
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 编辑器 / 系统
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 本地临时 / 开发脚本产物
+.tmp-tcc
+scripts/tmp
+
+# 如需在公网启用真实 C 编译，请把静态 Linux 版 tcc 放入 api/tcc 并提交（不忽略）
+# api/tcc

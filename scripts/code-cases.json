@@ -1,0 +1,64 @@
+[
+  {
+    "name": "corr-1",
+    "code": "#include <stdio.h>\nint main() {\n    int a = 5, b = 2;\n    float r = a / (float)b;\n    printf(\"r=%f\\n\", r);\n    return 0;\n}\n",
+    "expected": "r=2.500000"
+  },
+  {
+    "name": "corr-2",
+    "code": "#include <stdio.h>\nint main() {\n    float r;\n    scanf(\"%f\", &r);\n    printf(\"s=%f\\n\", 3.14 * r * r);\n    return 0;\n}\n",
+    "stdin": "2",
+    "expected": "s=12.560000"
+  },
+  {
+    "name": "corr-3",
+    "code": "#include <stdio.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0)\n        printf(\"even\");\n    return 0;\n}\n",
+    "stdin": "4",
+    "expected": "even"
+  },
+  {
+    "name": "corr-4",
+    "code": "#include <stdio.h>\nint main() {\n    int i, sum = 0;\n    for (i = 1; i <= 5; i++)\n        sum += i;\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+    "expected": "15"
+  },
+  {
+    "name": "corr-5",
+    "code": "#include <stdio.h>\nint main() {\n    int n = 5, i;\n    long f = 1;\n    for (i = 1; i <= n; i++)\n        f *= i;\n    printf(\"%ld\\n\", f);\n    return 0;\n}\n",
+    "expected": "120"
+  },
+  {
+    "name": "corr-6",
+    "code": "#include <stdio.h>\nint main() {\n    int a[5] = {1,2,3,4,5};\n    int i, sum = 0;\n    for (i = 0; i < 5; i++)\n        sum += a[i];\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+    "expected": "15"
+  },
+  {
+    "name": "comp-1",
+    "code": "#include <stdio.h>\nint main() {\n    int a = 0, b = 1, t, i;\n    for (i = 1; i <= 10; i++) {\n        printf(\"%d \", a);\n        t = a + b;\n        a = b;\n        b = t;\n    }\n    return 0;\n}\n",
+    "expected": "0 1 1 2 3 5 8 13 21 34 "
+  },
+  {
+    "name": "comp-2",
+    "code": "#include <stdio.h>\nint main() {\n    int a[5] = {9,3,7,1,5};\n    int i,j,k,t;\n    for(i=0;i<4;i++){\n        k=i;\n        for(j=i+1;j<5;j++)\n            if(a[j]<a[k]) k=j;\n        t=a[i]; a[i]=a[k]; a[k]=t;\n    }\n    for(i=0;i<5;i++) printf(\"%d \", a[i]);\n    return 0;\n}\n",
+    "expected": "1 3 5 7 9 "
+  },
+  {
+    "name": "comp-3",
+    "code": "#include <stdio.h>\nint main() {\n    int a = 5, b = 9, m;\n    if (a > b) m = a;\n    else m = b;\n    printf(\"%d\", m);\n    return 0;\n}\n",
+    "expected": "9"
+  },
+  {
+    "name": "comp-4",
+    "code": "#include <stdio.h>\nint main() {\n    float r = 3, s;\n    s = 3.14 * r * r;\n    printf(\"%.2f\", s);\n    return 0;\n}\n",
+    "expected": "28.26"
+  },
+  {
+    "name": "comp-5",
+    "code": "#include <stdio.h>\nint main() {\n    int i = 1, s = 0;\n    while (i <= 100) { s = s + i; i++; }\n    printf(\"%d\", s);\n    return 0;\n}\n",
+    "expected": "5050"
+  },
+  {
+    "name": "comp-6",
+    "code": "#include <stdio.h>\nint main() {\n    int a[5] = {1,2,3,4,5};\n    int i;\n    for (i = 4; i >= 0; i--)\n        printf(\"%d \", a[i]);\n    return 0;\n}\n",
+    "expected": "5 4 3 2 1 "
+  }
+]

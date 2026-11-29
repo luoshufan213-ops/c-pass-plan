@@ -1,0 +1,7 @@
+[
+  {
+    "name": "pf24b-fgets",
+    "code": "#include <stdio.h>\nint main(){ FILE *fp=fopen(\"pf24.txt\",\"w\"); fprintf(fp,\"1\\n2\\n\"); fclose(fp); fp=fopen(\"pf24.txt\",\"r\"); char line[10]; int n,s=0; while(!feof(fp)){ fgets(line,10,fp); sscanf(line,\"%d\",&n); s+=n; } printf(\"%d\",s); fclose(fp); return 0; }\n",
+    "expected": "5"
+  }
+]

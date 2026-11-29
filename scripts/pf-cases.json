@@ -1,0 +1,22 @@
+[
+  {
+    "name": "pf23a",
+    "code": "#include <stdio.h>\nint main(){ FILE *fp; char s[20]; fp=fopen(\"pf23a.txt\",\"w\"); fprintf(fp,\"hello\"); fclose(fp); fp=fopen(\"pf23a.txt\",\"w\"); fprintf(fp,\"world\"); fclose(fp); fp=fopen(\"pf23a.txt\",\"r\"); fscanf(fp,\"%s\",s); printf(\"%s\",s); fclose(fp); return 0; }\n",
+    "expected": "world"
+  },
+  {
+    "name": "pf23b",
+    "code": "#include <stdio.h>\nint main(){ FILE *fp; char s[20]; fp=fopen(\"pf23b.txt\",\"w\"); fprintf(fp,\"hello\"); fclose(fp); fp=fopen(\"pf23b.txt\",\"a\"); fprintf(fp,\"world\"); fclose(fp); fp=fopen(\"pf23b.txt\",\"r\"); fscanf(fp,\"%s\",s); printf(\"%s\",s); fclose(fp); return 0; }\n",
+    "expected": "helloworld"
+  },
+  {
+    "name": "pf24a",
+    "code": "#include <stdio.h>\nint main(){ FILE *fp=fopen(\"pf24.txt\",\"w\"); fprintf(fp,\"1 2\"); fclose(fp); fp=fopen(\"pf24.txt\",\"r\"); int n,s=0; while(fscanf(fp,\"%d\",&n)==1) s+=n; printf(\"%d\",s); fclose(fp); return 0; }\n",
+    "expected": "3"
+  },
+  {
+    "name": "pf24b",
+    "code": "#include <stdio.h>\nint main(){ FILE *fp=fopen(\"pf24b.txt\",\"w\"); fprintf(fp,\"1 2\"); fclose(fp); fp=fopen(\"pf24b.txt\",\"r\"); int n,s=0; while(!feof(fp)){ fscanf(fp,\"%d\",&n); s+=n; } printf(\"%d\",s); fclose(fp); return 0; }\n",
+    "expected": "5"
+  }
+]
