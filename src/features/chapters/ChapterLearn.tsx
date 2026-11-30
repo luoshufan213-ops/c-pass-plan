@@ -143,6 +143,7 @@ export function ChapterLearn() {
             {currentKp ? (
               content ? (
                 <KnowledgePointView
+                  key={currentKp.id}
                   kp={currentKp}
                   content={content}
                   record={records[currentKp.id]}
