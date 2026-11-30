@@ -15,13 +15,30 @@ function isCorrect(input: string, answer: string): boolean {
   return answer.split('|').map((a) => a.trim()).some((a) => a === val)
 }
 
+function blankCount(stem: string): number {
+  const n = (stem.match(/____/g) || []).length
+  return n > 0 ? n : 1
+}
+
+function gradeFill(parts: string[], answer: string): boolean {
+  const expected = answer.split('|').map((s) => s.trim())
+  if (expected.length !== parts.length) return normalize(parts.join('/')) === normalize(answer)
+  return expected.every((e, i) => normalize(parts[i]) === normalize(e))
+}
+
 export function VariantPanel({ item, onResult }: VariantPanelProps) {
   const [state, setState] = useState<'pending' | 'correct' | 'wrong'>('pending')
-  const [input, setInput] = useState('')
+  const [inputs, setInputs] = useState<string[]>([])
   const [choice, setChoice] = useState('')
 
   function answer(value: string) {
     const ok = isCorrect(value, item.answer)
+    setState(ok ? 'correct' : 'wrong')
+    onResult(ok)
+  }
+
+  function answerFill(parts: string[]) {
+    const ok = gradeFill(parts, item.answer)
     setState(ok ? 'correct' : 'wrong')
     onResult(ok)
   }
@@ -85,27 +102,40 @@ export function VariantPanel({ item, onResult }: VariantPanelProps) {
           })}
         </div>
       )}
-      {item.type === 'fill' && (
-        <div className="mt-3 flex gap-2">
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            disabled={state !== 'pending'}
-            placeholder="输入答案"
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && state === 'pending') answer(input)
-            }}
-            className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-900"
-          />
-          <button
-            onClick={() => answer(input)}
-            disabled={state !== 'pending'}
-            className="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-40"
-          >
-            提交
-          </button>
-        </div>
-      )}
+      {item.type === 'fill' && (() => {
+        const n = blankCount(item.stem)
+        const parts = Array.from({ length: n }, (_, i) => inputs[i] ?? '')
+        return (
+          <div className="mt-3 space-y-2">
+            {parts.map((val, i) => (
+              <div key={i} className="flex items-center gap-2">
+                {n > 1 && <span className="shrink-0 text-xs text-slate-400">第 {i + 1} 空</span>}
+                <input
+                  value={val}
+                  onChange={(e) => {
+                    const next = [...parts]
+                    next[i] = e.target.value
+                    setInputs(next)
+                  }}
+                  disabled={state !== 'pending'}
+                  placeholder={n > 1 ? '输入第 ' + (i + 1) + ' 空的答案' : '输入答案'}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && state === 'pending') answerFill(parts)
+                  }}
+                  className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-900"
+                />
+              </div>
+            ))}
+            <button
+              onClick={() => answerFill(parts)}
+              disabled={state !== 'pending'}
+              className="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-40"
+            >
+              提交
+            </button>
+          </div>
+        )
+      })()}
 
       {state === 'correct' && (
         <div className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
