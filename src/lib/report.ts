@@ -25,7 +25,7 @@ export interface HomeReport {
   totalKps: number
   learnedKps: number
   masteredKps: number
-  chapterMastery: { chapterId: string; title: string; score: number; learned: number; total: number }[]
+  chapterMastery: { chapterId: string; title: string; score: number; learned: number; mastered: number; total: number }[]
   typeAccuracy: { type: QuestionType; label: string; rate: number; attempts: number }[]
   weakKps: { kpId: string; title: string; chapterId: string; score: number }[]
   dueMistakes: number
@@ -47,10 +47,10 @@ export function buildHomeReport(): HomeReport {
 
   let totalKps = 0, learnedKps = 0, masteredKps = 0
   const weakKps: HomeReport['weakKps'] = []
-  const chapterMap = new Map<string, { chapterId: string; title: string; score: number; learned: number; total: number }>()
+  const chapterMap = new Map<string, { chapterId: string; title: string; score: number; learned: number; mastered: number; total: number }>()
 
   for (const c of chapters) {
-    let chScore = 0, chLearned = 0, chTotal = 0
+    let chLearned = 0, chTotal = 0, chMastered = 0
     for (const s of c.sections) {
       for (const kp of s.knowledgePoints) {
         totalKps++
@@ -59,12 +59,13 @@ export function buildHomeReport(): HomeReport {
         const rec = records[kp.id]
         const attempted = mastery[kp.id]?.attempts.length ?? 0
         const started = attempted > 0 || (rec && (rec.correctItems.length > 0 || rec.variantAttempted || rec.selfRating != null))
-        if (started) { learnedKps++; chLearned++; chScore += score }
-        if (score >= 70) masteredKps++
+        if (started) { learnedKps++; chLearned++ }
+        if (score >= 70) { masteredKps++; chMastered++ }
         if (started && score < 50) weakKps.push({ kpId: kp.id, title: kp.title, chapterId: c.id, score })
       }
     }
-    chapterMap.set(c.id, { chapterId: c.id, title: c.title, score: chLearned > 0 ? Math.round(chScore / chLearned) : 0, learned: chLearned, total: chTotal })
+    // 章节掌握度 = 该章已掌握知识点数 / 该章知识点总数（与知识点层面「已掌握」口径一致，不再用已学平均分）
+    chapterMap.set(c.id, { chapterId: c.id, title: c.title, score: chTotal > 0 ? Math.round((chMastered / chTotal) * 100) : 0, learned: chLearned, mastered: chMastered, total: chTotal })
   }
   // 未学但有练习的 P0 也作为薄弱（还没练但属重点）
   for (const c of chapters) {

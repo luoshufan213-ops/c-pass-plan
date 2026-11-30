@@ -19,7 +19,7 @@ export function ReportPage() {
               <div key={c.chapterId}>
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-medium text-slate-700 dark:text-slate-200">第 {c.chapterId} 章 · {c.title}</span>
-                  <span className="text-xs text-slate-400">{c.learned > 0 ? c.score + '%' : '未开始'} · {c.learned}/{c.total}</span>
+                  <span className="text-xs text-slate-400">{c.learned > 0 ? c.score + '%' : '未开始'} · 已掌握 {c.mastered}/{c.total}</span>
                 </div>
                 <ProgressBar value={c.score} className="mt-1" tone={c.score >= 70 ? 'emerald' : c.score >= 40 ? 'amber' : 'indigo'} />
               </div>
