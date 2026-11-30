@@ -60,6 +60,31 @@ export function VariantPanel({ item, onResult }: VariantPanelProps) {
         </div>
       )}
 
+      {item.type === 'judge' && (
+        <div className="mt-3 flex gap-2">
+          {['√', '×'].map((v) => {
+            const chosen = choice === v
+            const isAnswer = v === item.answer
+            let cls = 'border-slate-200 text-slate-700 hover:bg-white dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'
+            if (state === 'correct' && isAnswer) cls = 'border-emerald-400 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
+            if (state === 'wrong' && chosen) cls = 'border-rose-400 bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300'
+            if (state === 'wrong' && isAnswer) cls = 'border-emerald-400 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
+            return (
+              <button
+                key={v}
+                disabled={state !== 'pending'}
+                onClick={() => {
+                  setChoice(v)
+                  answer(v)
+                }}
+                className={'rounded-lg border px-5 py-2 text-lg font-bold transition-colors disabled:cursor-default ' + cls}
+              >
+                {v}
+              </button>
+            )
+          })}
+        </div>
+      )}
       {item.type === 'fill' && (
         <div className="mt-3 flex gap-2">
           <input
