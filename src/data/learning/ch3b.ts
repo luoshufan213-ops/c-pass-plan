@@ -408,7 +408,7 @@ export const ch3b: LearningContent[] = [
     quiz: [
       { id: 'q1', type: 'choice', stem: '八进制输出的格式符是（ ）。', options: ['%o', '%x', '%u', '%d'], answer: 'A', explanation: '%o 八进制。' },
       { id: 'q2', type: 'choice', stem: '十六进制输出的格式符是（ ）。', options: ['%o', '%x', '%u', '%d'], answer: 'B', explanation: '%x 十六进制。' },
-      { id: 'q3', type: 'fill', stem: '%4d 中，4 表示输出____。', answer: '宽度', explanation: '指定宽度。' },
+      { id: 'q3', type: 'fill', stem: '%4d 中，4 表示输出____。', answer: '宽度', accepts: ['最小宽度', '输出宽度', '字段宽度', '最小字段宽度', '域宽', '最小域宽'], explanation: '4 是字段宽度（最小宽度）：右对齐，不足 4 位左边补空格，超过 4 位按实际长度输出、不截断。' },
     ],
     variant: { id: 'v1', type: 'fill', stem: '输出两位小数 3.14 应写 %.____f。', answer: '2', explanation: '%.2f 两位小数。' },
   },

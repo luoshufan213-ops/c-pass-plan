@@ -22,10 +22,12 @@ function blankCount(stem: string): number {
   return n > 0 ? n : 1
 }
 
-function gradeFill(parts: string[], answer: string): boolean {
+function gradeFill(parts: string[], answer: string, accepts?: string[]): boolean {
   const expected = answer.split('|').map((s) => s.trim())
   if (expected.length !== parts.length) return normalize(parts.join('/')) === normalize(answer)
-  return expected.every((e, i) => normalize(parts[i]) === normalize(e))
+  if (expected.every((e, i) => normalize(parts[i]) === normalize(e))) return true
+  if (parts.length === 1 && accepts) return accepts.some((a) => normalize(a) === normalize(parts[0]))
+  return false
 }
 
 export function QuizPanel({ quiz, onCorrectChange }: QuizPanelProps) {
@@ -48,7 +50,7 @@ export function QuizPanel({ quiz, onCorrectChange }: QuizPanelProps) {
   }
 
   function answerFill(parts: string[]) {
-    const ok = gradeFill(parts, item.answer)
+    const ok = gradeFill(parts, item.answer, item.accepts)
     commit({ ...states, [item.id]: ok ? 'correct' : 'wrong' })
   }
 

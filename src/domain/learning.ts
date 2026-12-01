@@ -8,6 +8,8 @@ export interface QuizItem {
   stem: string
   options?: string[]
   answer: string
+  /** 填空题可接受的等价答案（大小写/空格归一后比较） */
+  accepts?: string[]
   explanation: string
   misconception?: string
 }
