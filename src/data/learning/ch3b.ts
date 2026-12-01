@@ -410,7 +410,7 @@ export const ch3b: LearningContent[] = [
       { id: 'q2', type: 'choice', stem: '十六进制输出的格式符是（ ）。', options: ['%o', '%x', '%u', '%d'], answer: 'B', explanation: '%x 十六进制。' },
       { id: 'q3', type: 'fill', stem: '%4d 中，4 表示输出____。', answer: '宽度', accepts: ['最小宽度', '输出宽度', '字段宽度', '最小字段宽度', '域宽', '最小域宽'], explanation: '4 是字段宽度（最小宽度）：右对齐，不足 4 位左边补空格，超过 4 位按实际长度输出、不截断。' },
     ],
-    variant: { id: 'v1', type: 'fill', stem: '输出两位小数 3.14 应写 %.____f。', answer: '2', explanation: '%.2f 两位小数。' },
+    variant: { id: 'v1', type: 'fill', stem: '要把 3.14 输出成两位小数，格式控制符应写成 %.____f。', answer: '2', explanation: '%.2f 保留两位小数，3.14 输出为 3.14；若写成 %.1f 则输出 3.1。这里填的是「精度」（小数位数），不是输出结果。' },
   },
 
   {
