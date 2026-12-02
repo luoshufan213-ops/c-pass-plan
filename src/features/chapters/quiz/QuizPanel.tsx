@@ -180,6 +180,7 @@ export function QuizPanel({ quiz, onCorrectChange }: QuizPanelProps) {
               <p className="mt-1 text-sm font-medium text-rose-700 dark:text-rose-300">{item.misconception}</p>
             )}
             <p className="mt-1 text-sm leading-relaxed text-rose-700/90 dark:text-rose-300/80">{item.explanation}</p>
+            <p className="mt-1 text-xs text-rose-600/80 dark:text-rose-300/70">参考答案：{item.answer.split('|').join(' / ')}</p>
             <button
               onClick={retry}
               className="mt-2 rounded-md bg-rose-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-rose-700"

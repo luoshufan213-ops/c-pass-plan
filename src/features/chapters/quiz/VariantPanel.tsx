@@ -155,6 +155,7 @@ export function VariantPanel({ item, onResult }: VariantPanelProps) {
         <div className="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
           ✗ 还没完全掌握
           <p className="mt-1 text-xs text-rose-600/90 dark:text-rose-300/80">{item.explanation}</p>
+          <p className="mt-1 text-xs text-rose-600/70 dark:text-rose-300/60">参考答案：{item.answer.split('|').join(' / ')}</p>
         </div>
       )}
     </div>

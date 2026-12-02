@@ -418,7 +418,7 @@ export const ch6a: LearningContent[] = [
       answer: 'if (a[i] > max) max = a[i];',
     },
     quiz: [
-      { id: 'q1', type: 'fill', stem: '打擂台求最大值时，max 的初值应设为____。', answer: 'a[0]', explanation: '先假设第一个元素最大。' },
+      { id: 'q1', type: 'fill', stem: '打擂台求最大值时，max 的初值应设为____。', answer: 'a[0]', accepts: ['第一个元素', '数组第一个元素', '第一个数组元素', '第一个数', '首元素'], explanation: '先假设第一个元素最大，即 max = a[0]。' },
       { id: 'q2', type: 'choice', stem: '求最小值时，判断条件应为（ ）。', options: ['a[i] < min', 'a[i] > min', 'a[i] == min', 'a[i] != min'], answer: 'A', explanation: '求最小用 <。' },
       { id: 'q3', type: 'fill', stem: '打擂台循环应从 i=____ 开始（0 或 1）。', answer: '1', explanation: 'a[0] 已假设，从 i=1 开始。' },
     ],
