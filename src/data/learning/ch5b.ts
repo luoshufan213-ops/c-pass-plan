@@ -256,7 +256,7 @@ export const ch5b: LearningContent[] = [
       answer: '17 是素数',
     },
     quiz: [
-      { id: 'q1', type: 'fill', stem: '素数是指除 1 和____之外，不能被任何整数整除的数。', answer: '它本身', explanation: '素数只有两个约数：1 和自身。' },
+      { id: 'q1', type: 'fill', stem: '素数是指除 1 和____之外，不能被任何整数整除的数。', answer: '它本身', accepts: ['自身', '本身', '它自身', '自己', '该数本身'], explanation: '素数只有两个约数：1 和自身。' },
       { id: 'q2', type: 'choice', stem: '判断 m 是否素数，试除范围可优化为（ ）。', options: ['2 到 m-1', '2 到 √m', '1 到 m', '2 到 m/2'], answer: 'B', explanation: '只需试除到 √m，k=(int)sqrt(m)。' },
       { id: 'q3', type: 'fill', stem: 'for(i=2;i<=k;i++) if(m%i==0) break; 循环后若 i>k，说明 m____（是/不是）素数。', answer: '是', explanation: 'i>k 说明没找到约数，是素数。' },
     ],

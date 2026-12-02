@@ -91,9 +91,9 @@ export const ch8a: LearningContent[] = [
     quiz: [
       { id: 'q1', type: 'choice', stem: 'int *p 中的 int 称为（ ）。', options: ['基类型', '返回值', '数组长度', '函数名'], answer: 'A', explanation: 'int 是基类型。' },
       { id: 'q2', type: 'judge', stem: 'int *p 可以指向 float 型变量。', answer: '×', explanation: '基类型不符，int 指针不能指向 float。' },
-      { id: 'q3', type: 'fill', stem: '定义指向 char 的指针变量 p 应写____。', answer: 'char *p', explanation: 'char 是基类型。' },
+      { id: 'q3', type: 'fill', stem: '定义指向 char 的指针变量 p 应写____。', answer: 'char *p', accepts: ['char*p', 'char* p', 'char * p'], explanation: 'char 是基类型。' },
     ],
-    variant: { id: 'v1', type: 'fill', stem: '定义指向 double 的指针变量 d 应写____。', answer: 'double *d', explanation: 'double 是基类型。' },
+    variant: { id: 'v1', type: 'fill', stem: '定义指向 double 的指针变量 d 应写____。', answer: 'double *d', accepts: ['double*d', 'double* d', 'double * d'], explanation: 'double 是基类型。' },
   },
 
   {

@@ -535,7 +535,7 @@ export const ch2a: LearningContent[] = [
       { id: 'q2', type: 'choice', stem: '单精度实型变量是（ ）。', options: ['float', 'double', 'long double', 'int'], answer: 'A', explanation: 'float 单精度。' },
       { id: 'q3', type: 'judge', stem: 'double 的精度高于 float。', answer: '√', explanation: 'double 精度更高。' },
     ],
-    variant: { id: 'v1', type: 'fill', stem: '长双精度实型变量类型名是____。', answer: 'long double', explanation: 'long double。' },
+    variant: { id: 'v1', type: 'fill', stem: '长双精度实型变量类型名是____。', answer: 'long double', accepts: ['longdouble'], explanation: 'long double。' },
   },
 
   {
