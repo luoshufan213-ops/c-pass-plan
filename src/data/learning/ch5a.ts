@@ -49,7 +49,7 @@ export const ch5a: LearningContent[] = [
       { id: 'q2', type: 'choice', stem: '构成有效循环需要哪两个要素？', options: ['循环体和循环结束条件', '函数和变量', '数组和指针', '输入和输出'], answer: 'A', explanation: '循环体 + 循环结束条件。', misconception: '循环的本质是「重复执行 + 何时停止」，缺一不可。' },
       { id: 'q3', type: 'judge', stem: '如果循环体内没有使循环趋于结束的语句，就可能形成死循环。', answer: '√', explanation: '循环变量不变化，结束条件永远满足，循环无法退出。' },
     ],
-    variant: { id: 'v1', type: 'fill', stem: '补全：要反复执行的操作称为____，决定循环何时停止的表达式称为____。', answer: '循环体|循环结束条件', explanation: '循环体 = 重复的操作；循环结束条件 = 停止的判定。' },
+    variant: { id: 'v1', type: 'fill', stem: '补全：要反复执行的操作称为____，决定循环何时停止的表达式称为____。', answer: '循环体|循环结束条件', accepts: ['循环体|结束条件', '循环体|终止条件', '循环体|循环终止条件', '循环体|循环停止条件'], explanation: '循环体 = 重复的操作；循环结束条件 = 停止的判定。' },
   },
 
   {

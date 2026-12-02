@@ -260,7 +260,7 @@ export const ch5b: LearningContent[] = [
       { id: 'q2', type: 'choice', stem: '判断 m 是否素数，试除范围可优化为（ ）。', options: ['2 到 m-1', '2 到 √m', '1 到 m', '2 到 m/2'], answer: 'B', explanation: '只需试除到 √m，k=(int)sqrt(m)。' },
       { id: 'q3', type: 'fill', stem: 'for(i=2;i<=k;i++) if(m%i==0) break; 循环后若 i>k，说明 m____（是/不是）素数。', answer: '是', explanation: 'i>k 说明没找到约数，是素数。' },
     ],
-    variant: { id: 'v1', type: 'fill', stem: '判断 9 是否素数：k=3，试除 2、3，i=2 时 9%2!=0，i=3 时 9%3==0 执行 break，循环后 i=3，i>k 吗？____（是/否），所以 9____素数。', answer: '否|不是', explanation: 'i=3 不大于 k=3，说明 3 能整除 9，不是素数。' },
+    variant: { id: 'v1', type: 'fill', stem: '判断 9 是否素数：k=3，试除 2、3，i=2 时 9%2!=0，i=3 时 9%3==0 执行 break，循环后 i=3，i>k 吗？____（是/否），所以 9____素数。', answer: '否|不是', accepts: ['不是|不是', '否|非素数', '不是|非素数'], explanation: 'i=3 不大于 k=3，说明 3 能整除 9，不是素数。' },
   },
 
   {

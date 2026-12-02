@@ -24,7 +24,13 @@ function gradeFill(parts: string[], answer: string, accepts?: string[]): boolean
   const expected = answer.split('|').map((s) => s.trim())
   if (expected.length !== parts.length) return normalize(parts.join('/')) === normalize(answer)
   if (expected.every((e, i) => normalize(parts[i]) === normalize(e))) return true
-  if (parts.length === 1 && accepts) return accepts.some((a) => normalize(a) === normalize(parts[0]))
+  // accepts：单空时为等价答案列表；多空时每项为 "a|b" 形式的完整备选答案
+  if (accepts) {
+    return accepts.some((a) => {
+      const ap = a.split('|').map((s) => s.trim())
+      return ap.length === parts.length && ap.every((e, i) => normalize(parts[i]) === normalize(e))
+    })
+  }
   return false
 }
 
