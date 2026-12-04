@@ -110,9 +110,13 @@ export function gradeCorrection(q: Question, userCode: string): CorrectionResult
   const errs = q.errors ?? []
   const userNorm = stripWsOutsideStrings(userCode)
   const perError = errs.map((e) => {
-    const correctNorm = stripWsOutsideStrings(e.correct)
-    const wrongNorm = stripWsOutsideStrings(e.wrong)
-    const fixed = userNorm.includes(correctNorm) && !userNorm.includes(wrongNorm)
+    const accepted = [e.correct, ...(e.corrects ?? [])].map((c) => stripWsOutsideStrings(c))
+    const byString = accepted.some((c) => userNorm.includes(c))
+    const byRegex = e.correctRegex ? new RegExp(e.correctRegex).test(userCode) : false
+    const hasCorrect = byString || byRegex
+    const wrongNorm = e.wrong ? stripWsOutsideStrings(e.wrong) : ''
+    const wrongPresent = wrongNorm !== '' && userNorm.includes(wrongNorm)
+    const fixed = e.mode === 'add' ? hasCorrect : hasCorrect && !wrongPresent
     return { fixed, wrong: e.wrong, correct: e.correct }
   })
   const allFixed = perError.every((e) => e.fixed)

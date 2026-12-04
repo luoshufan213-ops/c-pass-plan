@@ -6,6 +6,12 @@ export type Difficulty = 'basic' | 'standard' | 'advanced'
 export interface CorrectionError {
   wrong: string
   correct: string
+  /** 额外可接受的正确写法 */
+  corrects?: string[]
+  /** 正则匹配（用于「新增声明」这类无法用子串判定的修复） */
+  correctRegex?: string
+  /** replace=替换型（默认，要求 wrong 已消除）；add=新增型（不检查 wrong 残留） */
+  mode?: 'replace' | 'add'
 }
 
 export interface CompletionBlank {
