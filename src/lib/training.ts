@@ -87,10 +87,32 @@ export interface CorrectionResult {
   diff: DiffLine[]
 }
 
+// 去除字符串/字符字面量之外的空白，避免 "..." 内的空格（如 "%d %d"）被误删
+function stripWsOutsideStrings(s: string): string {
+  let out = ''
+  let quote: string | null = null
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i]
+    if (quote) {
+      out += ch
+      if (ch === '\\') { out += s[i + 1] ?? ''; i++; continue }
+      if (ch === quote) quote = null
+      continue
+    }
+    if (ch === '"' || ch === "'") { quote = ch; out += ch; continue }
+    if (/\s/.test(ch)) continue
+    out += ch
+  }
+  return out
+}
+
 export function gradeCorrection(q: Question, userCode: string): CorrectionResult {
   const errs = q.errors ?? []
+  const userNorm = stripWsOutsideStrings(userCode)
   const perError = errs.map((e) => {
-    const fixed = userCode.includes(e.correct) && !userCode.includes(e.wrong)
+    const correctNorm = stripWsOutsideStrings(e.correct)
+    const wrongNorm = stripWsOutsideStrings(e.wrong)
+    const fixed = userNorm.includes(correctNorm) && !userNorm.includes(wrongNorm)
     return { fixed, wrong: e.wrong, correct: e.correct }
   })
   const allFixed = perError.every((e) => e.fixed)
